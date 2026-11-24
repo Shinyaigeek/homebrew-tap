@@ -1,0 +1,31 @@
+name: Update the formula
+
+on:
+  schedule:
+    - cron: "17 * * * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag, such as v0.1.0 (default: latest)"
+        required: false
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - name: Render Formula/pairtty.rb from the release's .sha256 files
+        run: sh update.sh "${{ inputs.tag }}"
+        env:
+          # The default token reads only public releases of Shinyaigeek/pairtty. While the repo is private, set
+          # PAIRTTY_TOKEN to a fine-grained token with read access to its contents.
+          GH_TOKEN: ${{ secrets.PAIRTTY_TOKEN || github.token }}
+      - name: Commit the formula when it changed
+        run: |
+          git add Formula/pairtty.rb
+          git diff --cached --quiet && { echo "formula is current"; exit 0; }
+          git -c user.name=github-actions -c user.email=github-actions@github.com commit -m "pairtty $(sed -n 's/^  version "\(.*\)"/\1/p' Formula/pairtty.rb)"
+          git push
