@@ -25,6 +25,7 @@ jobs:
           GH_TOKEN: ${{ secrets.PAIRTTY_TOKEN || github.token }}
       - name: Commit the formula when it changed
         run: |
+          [ -e Formula/pairtty.rb ] || { echo "no formula yet: pairtty has no release that update.sh can read"; exit 0; }
           git add Formula/pairtty.rb
           git diff --cached --quiet && { echo "formula is current"; exit 0; }
           git -c user.name=github-actions -c user.email=github-actions@github.com commit -m "pairtty $(sed -n 's/^  version "\(.*\)"/\1/p' Formula/pairtty.rb)"
