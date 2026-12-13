@@ -1,28 +1,28 @@
 class Pairtty < Formula
   desc "Screen you and your coding agent share in the terminal"
   homepage "https://shinyaigeek.github.io/pairtty/"
-  version "0.2.0"
+  version "0.2.1"
   license "MIT"
 
   on_macos do
     on_arm do
-      url "https://github.com/Shinyaigeek/pairtty/releases/download/v0.2.0/pairtty-darwin-arm64"
-      sha256 "b1d1a721842043170ef2f538f47ab972d15e3f03ecb30a5da9fa34eaa961c9fd"
+      url "https://github.com/Shinyaigeek/pairtty/releases/download/v0.2.1/pairtty-darwin-arm64"
+      sha256 "7032c817344f3f1a59e6740a1388fd312acf69b97edbc23565914450e7ad8c06"
     end
     on_intel do
-      url "https://github.com/Shinyaigeek/pairtty/releases/download/v0.2.0/pairtty-darwin-x64"
-      sha256 "94a3d32a47639f180c4fb0ac32043fa66150c3ecbdfa39204d6b5d391d05a232"
+      url "https://github.com/Shinyaigeek/pairtty/releases/download/v0.2.1/pairtty-darwin-x64"
+      sha256 "d972afff4de88d6897ab4819e699919433d6b59918ee985a6d6dc971b773b68e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/Shinyaigeek/pairtty/releases/download/v0.2.0/pairtty-linux-arm64"
-      sha256 "07a29e0036aac2468e9b4a43c60b3a5771404a9ba8cfc41d00434d1bb0d29a6c"
+      url "https://github.com/Shinyaigeek/pairtty/releases/download/v0.2.1/pairtty-linux-arm64"
+      sha256 "0d4728edeb9fb25c4d3c993d723ad172e5d10ebc68b9a0858bb7cd207800d361"
     end
     on_intel do
-      url "https://github.com/Shinyaigeek/pairtty/releases/download/v0.2.0/pairtty-linux-x64"
-      sha256 "847a9d420760c1100eebabdd7a989d9cac8a4cafb437b60f7713df65672bbee5"
+      url "https://github.com/Shinyaigeek/pairtty/releases/download/v0.2.1/pairtty-linux-x64"
+      sha256 "81d09f2aba85407e45b423a6d8d84c344162fdd72c8570e3f00bc0dbf9dbc0e2"
     end
   end
 
